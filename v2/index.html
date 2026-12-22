@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#161513">
+<title>MONOLITH — Пространство совершенства</title>
+<meta name="description" content="Премиальная концепция интерьерного каталога: мебель, плитка, керамогранит, сантехника и люстры.">
+<style>
+:root{
+  --black:#141412; --panel:#1c1b18; --stone:#ebe7de; --muted:#aaa399; --bronze:#c0a478; --line:#39362f;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--black);color:var(--stone);font-family:Arial,"Helvetica Neue",sans-serif;font-weight:400;line-height:1.5}
+button,input{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.visually-hidden{position:absolute;width:1px;height:1px;clip:rect(0,0,0,0);overflow:hidden;white-space:nowrap}
+.topnote{min-height:36px;display:flex;justify-content:center;align-items:center;text-align:center;padding:7px 15px;color:#c4bdb0;background:#24221e;font-size:12px;letter-spacing:.09em}
+.header{width:100%;padding:0 5.2%;border-bottom:1px solid #ffffff18;background:#141412f7;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;position:sticky;top:0;z-index:40;height:85px;backdrop-filter:blur(18px)}
+.brand{color:#f4f0e7;display:inline-flex;flex-direction:column;align-items:flex-start;line-height:1;font-size:23px;font-weight:600;letter-spacing:.27em}
+.brand span{color:#b3a58f;font-weight:400;font-size:9px;letter-spacing:.3em;margin-top:9px}
+.nav{display:flex;gap:31px;align-items:center;font-size:14px;color:#d6d0c5}
+.nav a{padding:28px 0;position:relative;transition:color .2s}
+.nav a:hover{color:var(--bronze)}
+.nav a:focus-visible,.button:focus-visible,button:focus-visible{outline:2px solid var(--bronze);outline-offset:4px}
+.tools{display:flex;gap:13px;justify-content:flex-end;align-items:center}
+.icon{border:1px solid #ffffff20;background:transparent;color:var(--stone);height:44px;min-width:44px;display:inline-flex;gap:8px;justify-content:center;align-items:center;border-radius:50%;transition:background .25s,color .25s}
+.icon:hover{color:#161513;background:var(--bronze)}
+.icon svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.5}
+.shortcut{border-radius:100px;padding:0 14px}
+.menu{display:none}
+.hero{min-height:710px;height:calc(93vh - 121px);max-height:960px;position:relative;display:flex;align-items:flex-end;overflow:hidden;background:#242016 url('../assets/hero.jpg') center 50%/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,12,11,.90),rgba(12,12,11,.62) 32%,rgba(12,12,11,.13) 72%),linear-gradient(0deg,rgba(12,12,11,.66),transparent 67%)}
+.hero-inner{max-width:790px;padding:60px 5.2% 92px;position:relative;z-index:2}
+.eyebrow{text-transform:uppercase;color:var(--bronze);font-size:13px;letter-spacing:.23em;font-weight:500;display:block}
+h1,h2,h3,p{margin-top:0}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(54px,6.7vw,109px);line-height:.95;letter-spacing:-.055em;font-weight:normal;margin:27px 0 24px}
+.hero p{font-size:18px;line-height:1.6;max-width:490px;color:#dad4c9;margin-bottom:34px}
+.hero .button{margin-right:10px}
+.button{display:inline-flex;align-items:center;justify-content:center;text-transform:uppercase;font-size:12px;letter-spacing:.16em;font-weight:600;min-height:54px;padding:15px 29px;border:1px solid var(--bronze);background:var(--bronze);color:#171613;transition:background .25s,color .25s}
+.button:hover{background:#d4bc95;border-color:#d4bc95}
+.button.ghost{background:#18171480;color:#ece7dc;border-color:#b2a17f80}
+.button.ghost:hover{background:var(--bronze);color:#171613}
+.hero-caption{position:absolute;z-index:2;right:5.2%;bottom:44px;color:#d1c5b5;display:flex;align-items:center;gap:16px;font-size:12px}
+.hero-caption::before{content:"";width:42px;height:1px;background:var(--bronze)}
+.section{max-width:1500px;margin:auto;padding:100px 5.2%}
+.heading{display:grid;grid-template-columns:1.4fr .6fr;gap:36px;align-items:end;margin-bottom:44px}
+.heading .eyebrow{margin-bottom:15px}
+h2{font-size:clamp(33px,4.7vw,65px);letter-spacing:-.04em;font-family:Georgia,"Times New Roman",serif;line-height:1.06;font-weight:400;margin:0}
+.heading p{color:var(--muted);font-size:16px;line-height:1.6;margin:0}
+.collections{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}
+.category{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:320px;grid-column:span 4;background:#302922;overflow:hidden;isolation:isolate}
+.category.big{grid-column:span 6;min-height:405px}
+.category::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(13,12,10,.94),rgba(13,12,10,.12) 90%)}
+.category img{position:absolute;inset:0;z-index:-2;transition:transform .6s;filter:saturate(.72) brightness(.9)}
+.category:hover img{transform:scale(1.045)}
+.category .category-body{padding:25px 24px 23px;display:flex;justify-content:space-between;gap:10px;align-items:end}
+.category h3{font-family:Georgia,"Times New Roman",serif;font-size:clamp(24px,2.45vw,43px);font-weight:400;line-height:1.04;margin:0 0 6px;letter-spacing:-.04em}
+.category small{font-size:13px;color:#d2c7b4}
+.category .mark{border:1px solid #b6a78f8c;width:39px;height:39px;display:grid;place-items:center;border-radius:50%;font-size:23px;color:var(--bronze);flex:0 0 auto;transition:color .25s,background .25s}
+.category:hover .mark{background:var(--bronze);color:#151411;border-color:var(--bronze)}
+.catalog{background:#1a1917;border-block:1px solid #ffffff10}
+.catalog .section{padding-block:90px}
+.tabs{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:30px}
+.tab{background:transparent;color:#c7c1b7;border:1px solid #3d3932;padding:10px 20px;min-height:44px;font-size:14px;transition:background .2s,border-color .2s,color .2s}
+.tab:hover{color:var(--bronze);border-color:var(--bronze)}
+.tab.active{background:var(--bronze);color:#1c1b18;border-color:var(--bronze)}
+.search{display:flex;align-items:center;flex:1 1 205px;max-width:340px;margin-left:auto}
+.search input{background:#161512;border:1px solid var(--line);border-right:0;color:var(--stone);padding:12px 13px;width:100%;min-width:0;height:44px}
+.search button{margin:0;border:1px solid var(--line);height:44px;min-width:44px;background:#24221e;color:var(--stone)}
+.search input:focus{outline:1px solid var(--bronze)}
+.products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 16px}
+.product{display:flex;flex-direction:column;position:relative;border:1px solid var(--line);background:#161512;min-width:0}
+.product .photo{aspect-ratio:4/3;overflow:hidden;position:relative;background:#2d2721}
+.product img{transition:transform .55s;filter:saturate(.75)}
+.product:hover img{transform:scale(1.035)}
+.product .photo .tag{position:absolute;left:14px;bottom:14px;background:#171714ce;padding:6px 10px;letter-spacing:.12em;text-transform:uppercase;font-size:11px;color:#eee7d8}
+.product .favorite{position:absolute;top:14px;right:14px;width:43px;height:43px;border:1px solid #ffffff48;background:#141412ae;color:#e4dacb;border-radius:50%;font-size:23px;z-index:2;transition:background .2s,color .2s;line-height:1}
+.product .favorite:hover,.product .favorite.saved{background:var(--bronze);color:#181512;border-color:var(--bronze)}
+.product-info{padding:20px 21px 22px;display:flex;flex-direction:column;flex:1}
+.product-info .type{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--bronze);margin-bottom:8px}
+.product-info h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:24px;line-height:1.14;margin:0 0 10px;color:var(--stone)}
+.product-info p{color:var(--muted);font-size:14px;min-height:43px;margin:0 0 16px}
+.product-info button{align-self:flex-start;border:0;border-bottom:1px solid var(--bronze);background:transparent;color:var(--bronze);padding:0 0 4px;letter-spacing:.09em;text-transform:uppercase;font-size:12px;min-height:28px;margin-top:auto}
+.product-info button:hover{color:var(--stone)}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:55px 20px}
+.cta{padding:0;display:grid;grid-template-columns:1fr 1fr;max-width:1500px;margin:75px auto}
+.cta .visual{min-height:460px;background:#312a20 url('../assets/bath.jpg') center/cover no-repeat}
+.cta .content{background:#25221c;padding:clamp(32px,5vw,78px);display:flex;flex-direction:column;justify-content:center}
+.cta h2{margin:15px 0 23px}
+.cta p{color:#c2b9ab;font-size:17px;max-width:430px}
+.cta .button{align-self:flex-start;margin-top:12px}
+.footer{padding:60px 5.2% 36px;border-top:1px solid var(--line);max-width:1700px;margin:0 auto}
+.footer-main{display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px}
+.footer h4{font-size:13px;text-transform:uppercase;letter-spacing:.18em;color:#d8c9b0;margin-top:0}
+.footer ul{list-style:none;margin:0;padding:0;color:var(--muted);font-size:14px}
+.footer li{margin:8px 0}
+.footer p{color:#aaa399;font-size:14px;max-width:300px;margin-top:20px}
+.footer a:hover{color:var(--bronze)}
+.bottom{margin-top:38px;padding-top:24px;border-top:1px solid var(--line);color:#9b958b;font-size:13px;display:flex;justify-content:space-between;gap:15px}
+dialog{position:fixed;max-width:520px;width:min(92%,520px);background:#211f1b;color:var(--stone);border:1px solid #5e5341;padding:28px;box-shadow:0 20px 120px #0009}
+dialog::backdrop{background:#090908b9;backdrop-filter:blur(6px)}
+dialog h2{font-size:34px;margin:8px 35px 20px 0}
+dialog p{color:#c0b8aa}
+dialog .close{position:absolute;right:16px;top:15px;background:transparent;border:1px solid var(--line);width:42px;height:42px;color:var(--stone);border-radius:50%;font-size:24px}
+dialog ul{padding:0;list-style:none}
+dialog li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 0;border-block-end:1px solid var(--line);font-size:15px}
+dialog li button{color:var(--bronze);background:transparent;border:0;padding:7px 10px}
+dialog .button{width:100%;margin-top:15px}
+#toast{visibility:hidden;position:fixed;bottom:20px;right:22px;z-index:70;padding:14px 22px;background:#e1caa5;color:#181613;box-shadow:0 4px 40px #0007;font-size:14px}
+#toast.show{visibility:visible}
+@media(max-width:1000px){.header{height:75px}.nav{gap:16px;font-size:13px}.brand{font-size:19px}.hero{min-height:620px}.section{padding-block:75px}.category{min-height:270px}.category.big{min-height:345px}.heading{grid-template-columns:1fr;gap:15px}.heading p{max-width:600px}.tabs .search{margin-left:0;max-width:none;flex-basis:100%}.products{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.header{padding:0 5%;grid-template-columns:1fr auto 1fr;height:67px}.brand{justify-self:center;font-size:18px;letter-spacing:.2em}.brand span{font-size:8px}.menu{display:inline-flex;justify-self:start}.icon{height:40px;min-width:40px}.tools{gap:7px}.tools .search-jump{display:none}.nav{display:none;position:absolute;top:67px;left:0;right:0;background:#211f1c;padding:10px 5%;border-bottom:1px solid var(--line);gap:0;flex-direction:column;align-items:stretch}.nav.open{display:flex}.nav a{padding:15px 0;border-bottom:1px solid #ffffff0f}.topnote{font-size:11px;letter-spacing:.06em}.hero{height:650px;min-height:0;max-height:none;background-position:62% 50%}.hero::before{background:linear-gradient(90deg,#12110bbb,#12110b35),linear-gradient(0deg,#0f0e0deb,transparent 82%)}.hero-inner{padding:45px 5% 65px}.hero h1{font-size:clamp(54px,11vw,78px);margin:20px 0}.hero p{font-size:16px;margin-bottom:24px}.hero .button{margin:0 7px 9px 0;padding:15px 18px;font-size:11px;min-height:50px}.hero-caption{display:none}.section{padding:65px 5%}.heading{margin-bottom:25px}.collections{grid-template-columns:1fr 1fr;gap:8px}.category,.category.big{grid-column:auto;min-height:220px}.category:first-child{grid-column:1/-1;min-height:290px}.category .category-body{padding:16px 12px}.category h3{font-size:23px}.category small{font-size:12px}.category .mark{display:none}.catalog .section{padding:62px 5%}.tabs{gap:7px;margin-bottom:22px}.tab{padding:9px 13px;font-size:12px;min-height:38px}.tabs .search{min-width:100%;margin-top:6px}.products{gap:14px 9px}.product-info{padding:14px 12px 16px}.product-info h3{font-size:23px}.product-info .type{font-size:10px;letter-spacing:.08em}.product-info p{font-size:13px;min-height:58px}.product-info button{font-size:11px}.product .favorite{width:36px;height:36px;font-size:19px;top:8px;right:8px}.product .photo .tag{left:7px;bottom:7px;font-size:9px;padding:5px}.cta{margin:45px 5%;grid-template-columns:1fr}.cta .visual{min-height:280px}.cta .content{padding:34px 23px}.cta p{font-size:15px}.footer{padding:40px 5% 25px}.footer-main{grid-template-columns:1fr 1fr;gap:26px 16px}.footer-main>div:first-child{grid-column:1/-1}.bottom{flex-direction:column;margin-top:25px}.footer .brand{font-size:21px}.footer ul{font-size:13px}.shortcut{padding:0 10px}.heading p{font-size:15px}}
+@media(max-width:375px){.hero h1{font-size:50px}.product-info h3{font-size:20px}.category h3{font-size:21px}.products{grid-template-columns:1fr}.product-info p{min-height:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* Mobile app shell: true navigation, safe areas and comfortable controls. */
+.mobile-nav{display:none}
+#collections,#catalog,#studio{scroll-margin-top:90px}
+@media(max-width:700px){
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+  .topnote{display:none}
+  .header{height:calc(64px + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);background:#141412f8;grid-template-columns:1fr auto 1fr}
+  .header .icon{height:44px;min-width:44px}.header .shortcut{border-color:transparent}
+  .nav{top:calc(64px + env(safe-area-inset-top,0px))}
+  .hero{height:min(520px,76svh);min-height:400px;max-height:570px}
+  .hero-inner{padding-bottom:35px}.hero h1{font-size:clamp(48px,11.6vw,75px)}
+  .hero p{font-size:16px;line-height:1.4;margin-bottom:18px;max-width:340px}
+  .hero .button{min-height:48px;margin:0 6px 4px 0;padding:13px 15px}
+  .section{padding:43px 5%}
+  .heading .eyebrow{font-size:11px;margin-bottom:9px}
+  .heading h2{font-size:34px}.heading .eyebrow{letter-spacing:.17em}
+  .category,.category.big{min-height:180px}
+  .category:first-child{min-height:220px}
+  .category .category-body{padding:15px 12px}.category h3{font-size:22px}
+  .category small{font-size:12px}
+  .catalog .section{padding-block:45px}
+  .tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:12px;margin-bottom:19px;position:relative;gap:8px}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs .tab{white-space:nowrap;flex:0 0 auto;min-height:44px;font-size:14px;padding:9px 14px;border-radius:6px}
+  .tabs .search{display:none}
+  .mobile-search-visible .tabs{flex-wrap:wrap;overflow:visible}
+  .mobile-search-visible .tabs .search{display:flex;order:-1;flex:1 1 100%;min-width:100%;margin:0 0 5px}
+  .mobile-search-visible .tabs .search input{font-size:16px;border-radius:8px 0 0 8px;height:48px}
+  .mobile-search-visible .tabs .search button{height:48px;border-radius:0 8px 8px 0}
+  .products{gap:12px 10px}
+  .product-info{padding:13px 11px 12px}
+  .product-info h3{font-size:21px}
+  .product-info p{font-size:13px;line-height:1.43;min-height:56px}
+  .product-info button{background:var(--bronze);color:#1c1b18;border:1px solid var(--bronze);min-height:45px;width:100%;text-align:center;font-size:12px;letter-spacing:.08em;padding:10px 3px;border-radius:4px}
+  .product-info button:hover{background:#d4bc95;color:#1c1b18}
+  .product .favorite{width:44px;height:44px;top:6px;right:6px}
+  .mobile-nav{position:fixed;z-index:60;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);padding:7px 6px calc(7px + env(safe-area-inset-bottom,0px));gap:3px;background:#171613f8;border-top:1px solid #c0a4783d;box-shadow:0 -12px 32px #0005;backdrop-filter:blur(20px)}
+  .mobile-nav button{border:0;background:transparent;color:#a9a092;min-height:59px;border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;position:relative;padding:3px;font-size:11px;line-height:1.2;font-weight:400;letter-spacing:.015em}
+  .mobile-nav button.active{background:#2d281f;color:#e2c59b}
+  .mobile-nav button svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .mobile-nav .mobile-count{position:absolute;top:3px;left:calc(50% + 6px);background:var(--bronze);color:#141412;border-radius:20px;padding:0 4px;font-size:10px;min-width:14px;line-height:15px;font-weight:bold}
+  #collections,#catalog,#studio{scroll-margin-top:calc(76px + env(safe-area-inset-top,0px))}
+  dialog{width:100%;max-width:none;max-height:calc(88svh - env(safe-area-inset-top,0px));margin:auto 0 0;left:0;right:0;bottom:0;top:auto;border-radius:22px 22px 0 0;padding:32px 22px calc(24px + env(safe-area-inset-bottom,0px));overflow-y:auto;box-shadow:0 -20px 80px #000b}
+  dialog::before{content:"";position:absolute;left:calc(50% - 23px);top:10px;width:46px;height:4px;background:#7f7667;border-radius:6px}
+  dialog textarea{font-size:16px!important}
+  dialog .button,.button{min-height:48px}
+  #toast{bottom:calc(91px + env(safe-area-inset-bottom,0px));left:5%;right:5%;border-radius:8px;text-align:center}
+}
+@media(max-width:375px){.product-info h3{font-size:23px}.products{grid-template-columns:repeat(2,minmax(0,1fr))}.product-info p{font-size:12px}.hero{min-height:380px}.hero h1{font-size:47px}.hero .button{padding-inline:12px}}
+</style>
+</head>
+<body>
+<div class="topnote">MONOLITH / ПЯТЬ НАПРАВЛЕНИЙ. ОДНО ПРОСТРАНСТВО</div>
+<header class="header">
+<button class="icon menu" aria-label="Открыть меню" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+<a class="brand" href="#" aria-label="Monolith — на главную">MONOLITH <span>INTERIOR GALLERY</span></a>
+<nav id="nav" class="nav" aria-label="Основная навигация">
+<a href="#collections">Коллекции</a><a href="#catalog">Каталог</a><a href="#studio">Для проекта</a>
+</nav>
+<div class="tools">
+<button class="icon search-jump" aria-label="Поиск в каталоге"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.3 15.3 5 5"/></svg></button>
+<button class="icon shortcut" id="open-favorites" aria-label="Избранное"><svg viewBox="0 0 24 24"><path d="M20.8 9.6C20.8 6.9 19 5 16.6 5c-2 0-3.6 1.1-4.6 2.7C11 6.1 9.4 5 7.4 5 5 5 3.2 6.9 3.2 9.6c0 4.2 8.8 9.5 8.8 9.5s8.8-5.3 8.8-9.5Z"/></svg><span id="fav-count">0</span></button>
+</div>
+</header>
+<main>
+<section class="hero" aria-labelledby="hero-heading">
+<div class="hero-inner">
+<span class="eyebrow">Искусство жить красиво</span>
+<h1 id="hero-heading">Пространство<br>совершенства</h1>
+<p>Мебель, облицовка, сантехника и свет. Избранные материалы и формы для интерьеров, в которых каждая деталь имеет значение.</p>
+<a href="#catalog" class="button">Открыть каталог</a><a href="#studio" class="button ghost">Вдохновение</a>
+</div>
+<div class="hero-caption">Private collection / 01</div>
+</section>
+<section id="collections" class="section">
+<div class="heading"><div><span class="eyebrow">Мир Monolith</span><h2>Из чего рождается интерьер</h2></div><p>От тактильных поверхностей до скульптурного света. Создайте цельный образ дома в единой эстетике.</p></div>
+<div class="collections" id="category-grid"></div>
+</section>
+<section class="catalog" id="catalog">
+<div class="section">
+<div class="heading"><div><span class="eyebrow">Кураторский выбор</span><h2>Предметы с характером</h2></div><p>Исследуйте направления и соберите личную подборку для будущего интерьерного проекта.</p></div>
+<div class="tabs" aria-label="Фильтры каталога" id="tabs"></div>
+<div id="products" class="products"></div>
+<p style="color:var(--muted);font-size:13px;margin:27px 0 0">Концептуальная витрина: позиции и фотографии приведены для демонстрации дизайна; наличие не подтверждено.</p>
+</div>
+</section>
+<section class="cta" id="studio">
+<div class="visual" role="img" aria-label="Интерьер ванной комнаты в натуральных материалах"></div>
+<div class="content"><span class="eyebrow">Пространство для идеального проекта</span><h2>Вдохновение без компромиссов</h2><p>Представьте единую палитру материалов, мебели и света. Отметьте понравившиеся предметы — ваша подборка сохранится на этом устройстве.</p><button class="button" id="open-favorites-2">Моя подборка</button></div>
+</section>
+</main>
+<footer class="footer">
+<div class="footer-main">
+<div><a class="brand" href="#">MONOLITH<span>INTERIOR GALLERY</span></a><p>Премиальный интерьерный каталог — концепция единого пространства для жизни.</p></div>
+<div><h4>Коллекции</h4><ul><li><a href="#catalog" data-footer-cat="furniture">Мебель</a></li><li><a href="#catalog" data-footer-cat="tile">Плитка</a></li><li><a href="#catalog" data-footer-cat="porcelain">Керамогранит</a></li><li><a href="#catalog" data-footer-cat="bath">Сантехника</a></li><li><a href="#catalog" data-footer-cat="lighting">Люстры</a></li></ul></div>
+<div><h4>Интерьерная галерея</h4><ul><li><a href="#collections">Вся коллекция</a></li><li><a href="#studio">Для проекта</a></li><li><a href="#catalog">Выбор предметов</a></li><li><button style="border:0;background:none;padding:0;color:#aaa399;text-align:left" id="open-favorites-3">Избранное</button></li></ul></div>
+</div>
+<div class="bottom"><span>© MONOLITH • Дизайн-концепция</span><span>Вариант 02 / Тёмная архитектурная роскошь</span></div>
+</footer>
+<dialog id="favorites-dialog" aria-labelledby="favorites-title">
+<button class="close" aria-label="Закрыть" id="close-favorites">×</button><span class="eyebrow">Моя коллекция</span><h2 id="favorites-title">Избранное</h2>
+<div id="favorites-list"></div>
+<button id="copy-favorites" class="button">Копировать подборку</button>
+</dialog>
+<dialog id="inquiry-dialog" aria-labelledby="inquiry-title">
+<button class="close" aria-label="Закрыть" id="close-inquiry">×</button><span class="eyebrow">Запрос на заказ</span><h2 id="inquiry-title">Заказать</h2>
+<p id="inquiry-product"></p><p>Это демонстрация заказа. Ваш запрос не отправляется продавцу, но его можно сохранить для дальнейшего обсуждения проекта.</p>
+<label for="inquiry-note" style="display:block;color:var(--bronze);margin:12px 0 8px;font-size:14px">Комментарий к заказу</label>
+<textarea id="inquiry-note" rows="3" style="width:100%;background:#151410;color:var(--stone);border:1px solid var(--line);padding:12px;font:inherit" placeholder="Размер, материал или пожелания"></textarea>
+<button id="save-inquiry" class="button">Сохранить запрос</button>
+</dialog>
+<nav class="mobile-nav" aria-label="Мобильная навигация">
+<button type="button" class="active" data-mobile="home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10H15v-6H9v6H3z"/></svg><span>Главная</span></button>
+<button type="button" data-mobile="catalog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Каталог</span></button>
+<button type="button" data-mobile="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.3 15.3 5 5"/></svg><span>Поиск</span></button>
+<button type="button" data-mobile="favorites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 9.6C20.8 6.9 19 5 16.6 5c-2 0-3.6 1.1-4.6 2.7C11 6.1 9.4 5 7.4 5 5 5 3.2 6.9 3.2 9.6c0 4.2 8.8 9.5 8.8 9.5s8.8-5.3 8.8-9.5Z"/></svg><span>Избранное</span><span class="mobile-count" id="mobile-count" hidden>0</span></button>
+</nav>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+const categories=[
+{id:'furniture',name:'Мебель',sub:'Пластика формы',picture:'furniture'},
+{id:'porcelain',name:'Керамогранит',sub:'Великолепие камня',picture:'porcelain'},
+{id:'tile',name:'Плитка',sub:'Ритм и текстура',picture:'tile'},
+{id:'bath',name:'Сантехника',sub:'Ритуалы комфорта',picture:'bath'},
+{id:'lighting',name:'Люстры',sub:'Искусство света',picture:'lighting'}
+];
+const products=[
+{id:1,cat:'furniture',name:'Диван Forma',desc:'Мягкие объемы, глубокая посадка и выразительная фактура.',tag:'Гостиная'},
+{id:2,cat:'porcelain',name:'Керамогранит Pietra',desc:'Образ натурального камня для больших поверхностей.',tag:'Поверхности'},
+{id:3,cat:'lighting',name:'Люстра Aura',desc:'Скульптурная композиция и мягкий рассеянный свет.',tag:'Свет'},
+{id:4,cat:'tile',name:'Плитка Materia',desc:'Рельефная поверхность и спокойный монохром.',tag:'Облицовка'},
+{id:5,cat:'bath',name:'Коллекция Acqua',desc:'Лаконичная сантехника для современного пространства.',tag:'Ванная'}
+];
+let active='all', query='', favorites=[];
+try{favorites=JSON.parse(localStorage.getItem('monolith-favorites')||'[]');if(!Array.isArray(favorites))favorites=[]}catch(e){favorites=[]}
+const tabHost=document.querySelector('#tabs'), productHost=document.querySelector('#products'), categoryHost=document.querySelector('#category-grid');
+const cat=id=>categories.find(c=>c.id===id);
+categoryHost.innerHTML=categories.map((c,i)=>'<a class="category '+(i<2?'big':'')+'" href="#catalog" data-cat="'+c.id+'"><img src="../assets/'+c.picture+'.jpg" alt="'+c.name+'" loading="lazy"><div class="category-body"><div><h3>'+c.name+'</h3><small>'+c.sub+'</small></div><div class="mark" aria-hidden="true">+</div></div></a>').join('');
+tabHost.innerHTML=[{id:'all',name:'Все предметы'},...categories].map(c=>'<button class="tab '+(c.id==='all'?'active':'')+'" data-filter="'+c.id+'" aria-pressed="'+(c.id==='all')+'">'+c.name+'</button>').join('')+'<form class="search" id="catalog-search"><label class="visually-hidden" for="search-input">Поиск предметов</label><input id="search-input" type="search" placeholder="Найти предмет…" autocomplete="off"><button type="submit" aria-label="Поиск">⌕</button></form>';
+function render(){
+const filtered=products.filter(p=>(active==='all'||p.cat===active)&&[p.name,p.desc,cat(p.cat).name].join(' ').toLowerCase().includes(query.toLowerCase().trim()));
+productHost.innerHTML=filtered.length?filtered.map(p=>'<article class="product"><div class="photo"><img src="../assets/'+cat(p.cat).picture+'.jpg" alt="'+p.name+'" loading="lazy"><span class="tag">'+p.tag+'</span><button class="favorite '+(favorites.includes(p.id)?'saved':'')+'" data-save="'+p.id+'" aria-label="'+(favorites.includes(p.id)?'Удалить из избранного':'Добавить в избранное')+'" aria-pressed="'+favorites.includes(p.id)+'">'+(favorites.includes(p.id)?'♥':'♡')+'</button></div><div class="product-info"><span class="type">'+cat(p.cat).name+'</span><h3>'+p.name+'</h3><p>'+p.desc+'</p><button data-order="'+p.id+'">Заказать</button></div></article>').join(''):'<div class="empty">Ничего не найдено. Попробуйте другой запрос или выберите другую категорию.</div>';
+document.querySelector('#fav-count').textContent=favorites.length;
+const mb=document.querySelector('#mobile-count');mb.textContent=favorites.length;mb.hidden=!favorites.length;
+document.querySelectorAll('[data-filter]').forEach(b=>{b.classList.toggle('active',b.dataset.filter===active);b.setAttribute('aria-pressed',b.dataset.filter===active)});
+}
+function selectCat(id){active=id;query='';document.querySelector('#search-input').value='';render()}
+document.addEventListener('click',e=>{
+const b=e.target.closest('[data-filter]');if(b){selectCat(b.dataset.filter);return}
+const c=e.target.closest('[data-cat], [data-footer-cat]');if(c){selectCat(c.dataset.cat||c.dataset.footerCat);return}
+const o=e.target.closest('[data-order]');if(o){showInquiry(Number(o.dataset.order));return}
+const f=e.target.closest('[data-save]');if(f){toggle(Number(f.dataset.save));return}
+});
+const input=document.querySelector('#search-input');
+input.addEventListener('input',()=>{query=input.value;render()});
+document.querySelector('#catalog-search').addEventListener('submit',e=>e.preventDefault());
+document.querySelector('.search-jump').addEventListener('click',()=>{document.querySelector('#catalog').scrollIntoView();input.focus({preventScroll:true})});
+const dialog=document.querySelector('#favorites-dialog');
+function renderFav(){const selected=products.filter(p=>favorites.includes(p.id));
+document.querySelector('#favorites-list').innerHTML=selected.length?'<ul>'+selected.map(p=>'<li><span>'+p.name+'<br><small style="color:#c1b49e">'+cat(p.cat).name+'</small></span><button data-save="'+p.id+'" aria-label="Удалить '+p.name+'">×</button></li>').join('')+'</ul>':'<p>В подборке пока нет предметов. Нажмите на сердечко возле понравившейся позиции в каталоге.</p>';
+document.querySelector('#copy-favorites').hidden=!selected.length}
+let toastTimer;
+function notice(t){const el=document.querySelector('#toast');el.textContent=t;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2200)}
+function toggle(id){const old=favorites.includes(id);favorites=old?favorites.filter(x=>x!==id):[...favorites,id];try{localStorage.setItem('monolith-favorites',JSON.stringify(favorites))}catch(e){}render();renderFav();notice(old?'Предмет удалён из подборки':'Предмет сохранён в подборке')}
+function showFav(){renderFav();dialog.showModal()}
+['#open-favorites','#open-favorites-2','#open-favorites-3'].forEach(id=>document.querySelector(id).addEventListener('click',showFav));
+document.querySelector('#close-favorites').addEventListener('click',()=>dialog.close());
+dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+document.querySelector('#copy-favorites').addEventListener('click',async()=>{const t='Подборка MONOLITH\n'+products.filter(p=>favorites.includes(p.id)).map(p=>p.name+' — '+cat(p.cat).name).join('\n');try{await navigator.clipboard.writeText(t);notice('Подборка скопирована')}catch(e){const ta=document.createElement('textarea');ta.value=t;dialog.append(ta);ta.select();notice('Выделена подборка для копирования')}});
+const inquiry=document.querySelector('#inquiry-dialog');let selectedOrder;
+function showInquiry(id){selectedOrder=products.find(p=>p.id===id);document.querySelector('#inquiry-product').textContent=selectedOrder.name+' · '+cat(selectedOrder.cat).name;document.querySelector('#inquiry-note').value='';inquiry.showModal()}
+document.querySelector('#close-inquiry').addEventListener('click',()=>inquiry.close());
+inquiry.addEventListener('click',e=>{if(e.target===inquiry)inquiry.close()});
+document.querySelector('#save-inquiry').addEventListener('click',()=>{if(!selectedOrder)return;const record={product:selectedOrder.name,category:cat(selectedOrder.cat).name,note:document.querySelector('#inquiry-note').value};try{const all=JSON.parse(localStorage.getItem('monolith-inquiries')||'[]');all.push(record);localStorage.setItem('monolith-inquiries',JSON.stringify(all));if(!favorites.includes(selectedOrder.id)){favorites.push(selectedOrder.id);localStorage.setItem('monolith-favorites',JSON.stringify(favorites))}render();renderFav();inquiry.close();notice('Запрос сохранён на этом устройстве')}catch(e){notice('Не удалось сохранить запрос')}});
+const menu=document.querySelector('.menu'),nav=document.querySelector('#nav');menu.addEventListener('click',()=>{nav.classList.toggle('open');menu.setAttribute('aria-expanded',nav.classList.contains('open'))});nav.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')});
+const mobileNav=document.querySelector('.mobile-nav');
+function setMobileActive(name){mobileNav.querySelectorAll('[data-mobile]').forEach(b=>{const on=b.dataset.mobile===name;b.classList.toggle('active',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})}
+mobileNav.addEventListener('click',e=>{const b=e.target.closest('[data-mobile]');if(!b)return;const name=b.dataset.mobile;setMobileActive(name);
+if(name==='home'){document.body.classList.remove('mobile-search-visible');window.scrollTo({top:0,behavior:'smooth'});}
+if(name==='catalog'){document.body.classList.remove('mobile-search-visible');selectCat('all');document.querySelector('#catalog').scrollIntoView({behavior:'smooth'});}
+if(name==='search'){document.body.classList.add('mobile-search-visible');document.querySelector('#catalog').scrollIntoView({behavior:'smooth'});input.focus({preventScroll:true});}
+if(name==='favorites')showFav();
+});
+dialog.addEventListener('close',()=>{const visible=document.querySelector('#catalog').getBoundingClientRect().top<=160;setMobileActive(visible?'catalog':'home')});
+document.querySelectorAll('.category').forEach(c=>c.addEventListener('click',()=>{document.body.classList.remove('mobile-search-visible');setMobileActive('catalog')}));
+document.querySelector('.hero .button').addEventListener('click',()=>setMobileActive('catalog'));
+render();renderFav();
+</script>
+</body>
+</html>
