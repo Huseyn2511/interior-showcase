@@ -1,3 +1,2 @@
-# Interior Showcase
-
-Four original demonstration designs for an interior catalogue. Images and products are illustrative. No submitted orders, prices, or personal data.
+# Moderagroup — four premium catalogue concepts
+Interactive design mockups with illustrative product photography and logos. No real stock, payments or actual order submissions.
